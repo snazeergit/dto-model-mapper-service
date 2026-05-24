@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 import java.util.List;
 
+// This class is responsible for mapping between Employee entities and various DTOs using ModelMapper.
 @Component
 public class EmployeeMapper {
 

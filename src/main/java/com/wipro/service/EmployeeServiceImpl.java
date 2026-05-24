@@ -25,23 +25,31 @@ public class EmployeeServiceImpl implements IEmployeeService {
 
     @Override
     public EmployeeResponseDTO createEmployee(EmployeeRequestDTO dto) {
+        // Map EmployeeRequestDTO to Employee entity using ModelMapper
         Employee employee = mapper.mapToEntity(dto);
+        // Set the date of joining to the current date
         employee.setDateOfJoining(java.time.LocalDate.now());
+        // Save the employee entity to the database
         Employee saved = employeeRepository.save(employee);
+        // Map the saved Employee entity to EmployeeResponseDTO using ModelMapper
         return mapper.mapToResponseDTO(saved);
     }
 
     @Override
     public EmployeeResponseDTO getEmployee(Long id) {
+        // Retrieve the employee entity from the database
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() ->
                         new EmployeeNotFoundException("Employee with id " + id + " not found"));
+        // Map the retrieved Employee entity to EmployeeResponseDTO using ModelMapper
         return mapper.mapToResponseDTO(employee);
     }
 
     @Override
     public List<EmployeeSummaryDTO> getAllEmployees() {
+        // Retrieve all employee entities from the database
         List<Employee> employees=employeeRepository.findAll();
+        // Map the list of Employee entities to a list of EmployeeSummaryDTOs using ModelMapper
         return mapper.mapToSummaryDTO(employees);
     }
 

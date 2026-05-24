@@ -16,7 +16,7 @@ public class EmployeeResponseDTO {
     private Long id;
     private String empName;
     private String email;
-    private String department;
+    private String empDepartment;
     private LocalDate dateOfJoining;
 
 }
